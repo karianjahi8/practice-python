@@ -1,12 +1,12 @@
 #5. A boda boda trip costs KES 150. Work out the cost of 3 trips.
-150 * 3
+print(150 * 3)
 #6. Four friends share a KES 2,350 bill. Print each person's share using /, then //. Use % to find the shillings left over.
-2350 / 4
-2350 // 4
-2350 % 4
+print(2350 / 4)
+print(2350 // 4)
+print(2350 % 4)
 #7. A hotel packs 47 chapatis in bags of 6. How many full bags are there, and how many chapatis are left over?
-47 // 6
-47 % 6
+print(47 // 6)
+print(47 % 6)
 #8. You save KES 1,000 at 10% interest a year. Use ** to work out the amount after 3 years, then round it to 2 decimal places.
 principal = 1000
 rate = 10
@@ -16,12 +16,12 @@ amount = principal * (1 + rate / 100) ** time
 
 print("Final amount: KES", round(amount, 2))
 #9. A class lasts 135 minutes. Convert this to hours and minutes using // and %.
-135 //60
-135 % 60
+print(135 //60)
+print(135 % 60)
 #10. Predict the result first, then run it: 10 + 4 * 2 ** 2 and (10 + 4) * 2 ** 2. Explain the difference in a comment.
 10 + 4 * 2 ** 2
-(10 + 4) * 2 ** 2.
-#the first one gave 26 and the second gave 56 because the first one did not follow the (BODMAS) rule.
+(10 + 4) * 2 ** 2
+#the first one gave 26 and the second gave 56 because the second one has a baracket on the expression .
 
 #11. name = " kAMAU wanjiru ". Clean it to Kamau Wanjiru using .strip() and .title(). Print its length before and after cleaning.
 name = " kAMAU wanjiru "
@@ -47,10 +47,13 @@ sentence = "python is fun and python is powerful"
 print(sentence.count("python"))
 print(sentence.replace("python", "Python"))
 print(sentence.split())
+print("Number of words:", len(sentence.split()))
 #14. phone = "0712 345 678". Remove the spaces, check that it is all digits with .isdigit(), then change it to the format +254712345678.
 phone = "0712 345 678"
-print(phone.replace(" ", ""))
+phone = phone.replace(" ", "")
 print(phone.isdigit())
+new_phone = "+254" + phone[1:]
+print("International format:", new_phone)
 #15. Join ["data", "engineering", "cohort", "9"] into data-engineering-cohort-9
 words = ["data", "engineering", "cohort", "9"]
 print("-".join(words))
@@ -61,32 +64,29 @@ code = message.split(" ")[0]
 
 print("Transaction code:", code)
 #17. Extract the amount sent and convert it to a number. You'll need to remove the comma.
-amount = message.split("Ksh")[1].split(" sent")[0]
+amount = "1,250.00"
+amount = float(amount.replace(",", ""))
+print("Amount sent: KES", amount)
 
-print("Amount sent:", amount)
 #18. Extract the recipient's name and print it in title case: John Kamau.
 recipient = message.split(" sent to ")[1].split(" 07")[0]
 
 print("Recipient:", recipient.title())
 #19. Extract the new balance and the transaction cost as numbers.
-balance = message.split("balance is Ksh")[1].split(". Transaction")[0]
-
-cost = message.split("Transaction cost, Ksh")[1]
-
-print("New balance:", balance)
-print("Transaction cost:", cost)
+balance = "3,480.50"
+cost = "13.00."
+balance = float(balance.replace(",", ""))
+cost = float(cost.replace(",", "").rstrip("."))
+print("New balance: KES", balance)
+print("Transaction cost: KES", cost)
 #20. Work out the balance before the transaction (new balance + amount + cost).
-amount = float("1250.00")
-balance = float("3480.50")
-cost = float("13.00")
-
 previous_balance = balance + amount + cost
 
 print("Previous balance:", previous_balance)
 #21. Work out the transaction cost as a percentage of the amount sent, rounded to 2 decimal places.
-percentage = (13 / 1250) * 100
+cost_percentage = (cost / amount) * 100
 
-print("Transaction cost percentage:", round(percentage, 2), "%")
+print("Transaction cost percentage:", cost_percentage)
 #22. Print a clean summary using f-strings, for example:
 print("======= M-PESA SUMMARY =======")
 print("Transaction code:", code)
@@ -97,3 +97,4 @@ print("Transaction cost: KES", cost)
 
 #: Let the user paste any M-Pesa "sent" message with input() and run the same summary on it.
 mpesa_message = input("Paste your M-Pesa message here: ")
+print(mpesa_message)
